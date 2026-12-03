@@ -113,24 +113,27 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !lb.hidden) closeLb(); });
   }
 
-  /* ---------- Contact form (Formspree, with email/text fallback) ---------- */
+  /* ---------- Contact form (FormSubmit AJAX, with mailto fallback) ---------- */
   var form = $("#contactForm"), note = $("#formNote");
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var data = new FormData(form);
       if (data.get("_gotcha")) return;
-      if (form.action.indexOf("YOUR_FORM_ID") !== -1) {
+      if (form.action.indexOf("formsubmit.co") === -1) {
         var to = form.getAttribute("data-fallback-email");
         var body = "Name: " + data.get("name") + "\nPhone: " + (data.get("phone") || "-") + "\nEmail: " + data.get("email") + "\n\n" + data.get("message");
         window.location.href = "mailto:" + to + "?subject=" + encodeURIComponent("Website: " + data.get("topic")) + "&body=" + encodeURIComponent(body);
         return;
       }
+      data.delete("_gotcha");
+      data.append("_subject", "Chief Smoke website: " + data.get("topic") + " from " + data.get("name"));
       var btn = $("button[type=submit]", form); btn.disabled = true; btn.textContent = "Sending…";
       note.className = "form__note"; note.textContent = "";
       fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } })
-        .then(function (r) {
-          if (!r.ok) throw new Error();
+        .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+        .then(function (j) {
+          if (j && String(j.success) !== "true") throw new Error();
           form.reset(); note.className = "form__note ok"; note.textContent = "Message sent — we'll hit you back soon.";
         })
         .catch(function () { note.className = "form__note err"; note.textContent = "Something went wrong. Please call us instead."; })

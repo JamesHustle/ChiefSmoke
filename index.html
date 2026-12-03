@@ -250,8 +250,8 @@
           </div>
         </div>
 
-        <!-- Form sends through Formspree (free). EDIT: replace YOUR_FORM_ID + the fallback email. -->
-        <form class="form reveal" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-fallback-email="info@chiefsmokeshop.com">
+        <!-- Form sends through FormSubmit (free, no account) to anthony@chiefsmokeshop.com. To change the recipient, edit the address in action + data-fallback-email. -->
+        <form class="form reveal" id="contactForm" action="https://formsubmit.co/ajax/anthony@chiefsmokeshop.com" method="POST" data-fallback-email="anthony@chiefsmokeshop.com">
           <div class="form__row">
             <label>Name<input type="text" name="name" required autocomplete="name"></label>
             <label><span>Phone <span class="opt">(optional)</span></span><input type="tel" name="phone" autocomplete="tel"></label>
@@ -267,6 +267,7 @@
           </label>
           <label>Message<textarea name="message" rows="5" required></textarea></label>
           <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off">
+          <input type="hidden" name="_template" value="table">
           <button type="submit" class="btn btn--magenta btn--block">Send Message</button>
           <p class="form__note" id="formNote" role="status"></p>
         </form>
